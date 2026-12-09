@@ -1,3 +1,3 @@
 export const stats = {
-  projectsCompleted: 12, // TEST ONLY
+  projectsCompleted: null as number | null,
 };

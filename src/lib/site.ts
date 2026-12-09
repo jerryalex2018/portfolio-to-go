@@ -7,6 +7,7 @@ export const siteConfig = {
   founderTitle: "Founder & Team Lead",
   description:
     "Software developer and founder of GigCodeAfrica. I build practical software for the businesses and communities moving Africa forward.",
+  bio: "I’m Ian Teka, a software developer, fourth-year student at Machakos University, and founder and team lead of GigCodeAfrica. My focus is on practical tools that make everyday work easier for African businesses and communities.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   email: "hello@example.com", // TODO: replace with the real address
   phone: "+254 799 220 321",

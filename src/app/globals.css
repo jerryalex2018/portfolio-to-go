@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
+/* dark mode = a `.dark` class on <html> (next-themes sets it in step 4) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* brand palette */
+  --charcoal: #151923;
+  --steel: #343b49;
+  --lime: #c4f36b;
+  --ivory: #f5f2ea;
+  --white: #ffffff;
+
+  /* semantic tokens: light (default) */
+  --bg: var(--ivory);
+  --surface: var(--white);
+  --fg: var(--charcoal);
+  --fg-muted: #4a5262;          /* derived */
+  --border: #d9d4c5;            /* derived */
+  --accent: var(--lime);        /* fills only, never text on ivory */
+  --accent-fg: var(--charcoal); /* text that sits on lime */
+  --accent-text: #3f6212;       /* derived: accent as text, links, focus ring */
+}
+
+.dark {
+  --bg: var(--charcoal);
+  --surface: #1b2130;           /* derived */
+  --fg: var(--ivory);
+  --fg-muted: #aeb5c2;          /* derived: steel is too dim for text */
+  --border: var(--steel);
+  --accent: var(--lime);
+  --accent-fg: var(--charcoal);
+  --accent-text: var(--lime);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* sticky header offset for anchor links */
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
 }

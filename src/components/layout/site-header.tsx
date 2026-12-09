@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "./container";
 import { NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
+import { MobileMenu } from "./mobile-menu";
 import { siteConfig } from "@/lib/site";
 import { ctaLink } from "@/lib/nav";
 
@@ -37,6 +38,7 @@ export function SiteHeader() {
           >
             {ctaLink.label}
           </Link>
+          <MobileMenu />
         </div>
       </Container>
     </header>

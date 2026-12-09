@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/theme-provider";
+import { SiteHeader } from "@/components/layout/site-header";
 import { siteConfig } from "@/lib/site";
 
 const inter = localFont({
@@ -69,7 +70,7 @@ export default function RootLayout({
             Skip to content
           </a>
 
-          {/* <SiteHeader /> arrives in step 6 */}
+          <SiteHeader />
           <main id="main" className="flex-1">
             {children}
           </main>

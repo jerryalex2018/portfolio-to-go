@@ -5,7 +5,7 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50";
 
 const variants = {
-  primary: "bg-accent text-accent-fg hover:opacity-90",
+  primary: "border border-black/15 bg-action text-action-fg hover:opacity-90",
   outline: "border border-border text-fg hover:bg-surface",
 };
 

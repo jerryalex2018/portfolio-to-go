@@ -1,36 +1,39 @@
 @import "tailwindcss";
 
-/* dark mode = a `.dark` class on <html> (next-themes sets it in step 4) */
+/* dark mode = a `.dark` class on <html>, set by next-themes */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* brand palette */
-  --charcoal: #151923;
-  --steel: #343b49;
-  --lime: #c4f36b;
-  --ivory: #f5f2ea;
+  /* brand colors */
+  --blue: #1d4ed8;
+  --black: #0a0c10;
   --white: #ffffff;
+  --green: #c4f36b; /* buttons only */
 
   /* semantic tokens: light (default) */
-  --bg: var(--ivory);
-  --surface: var(--white);
-  --fg: var(--charcoal);
-  --fg-muted: #4a5262;          /* derived */
-  --border: #d9d4c5;            /* derived */
-  --accent: var(--lime);        /* fills only, never text on ivory */
-  --accent-fg: var(--charcoal); /* text that sits on lime */
-  --accent-text: #3f6212;       /* derived: accent as text, links, focus ring */
+  --bg: var(--white);
+  --surface: #f5f7fa;
+  --fg: var(--black);
+  --fg-muted: #4b5563;
+  --border: #e2e6ee;
+  --accent: var(--blue);          /* blue fills: logo mark, active chip, badges */
+  --accent-fg: var(--white);      /* text on blue */
+  --accent-text: var(--blue);     /* blue as text, icons, links, focus ring */
+  --action: var(--green);         /* green buttons */
+  --action-fg: var(--black);      /* text on green */
 }
 
 .dark {
-  --bg: var(--charcoal);
-  --surface: #1b2130;           /* derived */
-  --fg: var(--ivory);
-  --fg-muted: #aeb5c2;          /* derived: steel is too dim for text */
-  --border: var(--steel);
-  --accent: var(--lime);
-  --accent-fg: var(--charcoal);
-  --accent-text: var(--lime);
+  --bg: var(--black);
+  --surface: #12151c;
+  --fg: var(--white);
+  --fg-muted: #a3abba;
+  --border: #252a35;
+  --accent: #2563eb;
+  --accent-fg: var(--white);
+  --accent-text: #7aa2ff;         /* lighter blue so it reads on black */
+  --action: var(--green);
+  --action-fg: var(--black);
 }
 
 @theme inline {
@@ -42,6 +45,8 @@
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-text: var(--accent-text);
+  --color-action: var(--action);
+  --color-action-fg: var(--action-fg);
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk);

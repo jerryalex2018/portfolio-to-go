@@ -1,9 +1,10 @@
-import { Container } from "@/components/layout/container";
+import type { Metadata } from "next";
+import { Hero } from "@/components/home/hero";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
-  return (
-    <Container className="py-16">
-      <h1 className="font-display text-4xl font-bold">Home</h1>
-    </Container>
-  );
+  return <Hero />;
 }

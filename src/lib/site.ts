@@ -16,4 +16,8 @@ export const siteConfig = {
   // Put the image in /public/images, then set e.g.
   // { src: "/images/profile.jpg", alt: "Portrait of Ian Teka" }
   photo: null as { src: string; alt: string } | null,
+  logo: {
+    wordmark: "/brand/gigcode-wordmark.png",
+    badge: "/brand/gigcode-badge.png",
+  },
 };

@@ -12,6 +12,14 @@ if (new Set(products.map((p) => p.slug)).size !== products.length) {
   throw new Error("Duplicate product slug in src/content/products.ts");
 }
 
+// Shown on the home page, in this order.
+const FEATURED_SLUGS = [
+  "website-development",
+  "point-of-sale",
+  "bulk-sms",
+  "loans-management",
+];
+
 export function getAllProducts(): Product[] {
   return products;
 }
@@ -26,4 +34,12 @@ export function getProductsByCategory(category: ProductCategory): Product[] {
 
 export function getAllProductSlugs(): string[] {
   return products.map((p) => p.slug);
+}
+
+export function getFeaturedProducts(): Product[] {
+  return FEATURED_SLUGS.map((slug) => {
+    const product = getProductBySlug(slug);
+    if (!product) throw new Error(`Featured product not found: ${slug}`);
+    return product;
+  });
 }

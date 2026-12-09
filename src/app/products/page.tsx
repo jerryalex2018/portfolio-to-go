@@ -1,19 +1,45 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { ProductGrid } from "@/components/products/product-grid";
+import { ProductBrowser } from "@/components/products/product-browser";
 import { getAllProducts } from "@/lib/products";
 import { siteConfig } from "@/lib/site";
+import { productCategorySchema, type ProductCategory } from "@/schemas/product";
 
-const products = getAllProducts();
+const total = getAllProducts().length;
 
 export const metadata: Metadata = {
   title: "Products",
-  description: `${products.length} products from ${siteConfig.brand} for everyday work, from running a store to managing a community.`,
+  description: `${total} products from ${siteConfig.brand} for everyday work, from running a store to managing a community.`,
   alternates: { canonical: "/products" },
 };
 
-export default function ProductsPage() {
+type SearchParams = Promise<{ category?: string | string[] }>;
+
+/** Anything unrecognised (or missing) falls back to "all" instead of erroring. */
+function parseCategory(
+  value: string | string[] | undefined,
+): ProductCategory | "all" {
+  const raw = Array.isArray(value) ? value[0] : value;
+  const parsed = productCategorySchema.safeParse(raw);
+  return parsed.success ? parsed.data : "all";
+}
+
+async function FilteredBrowser({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
+  const { category } = await searchParams;
+  return <ProductBrowser category={parseCategory(category)} />;
+}
+
+export default function ProductsPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   return (
     <Container className="py-12 sm:py-16">
       <SectionHeading
@@ -22,12 +48,12 @@ export default function ProductsPage() {
         eyebrow="The product suite"
         title={siteConfig.brand}
         highlight="Products"
-        description={`${products.length} products for everyday work, from running a store to managing a community.`}
+        description={`${total} products for everyday work, from running a store to managing a community.`}
       />
 
-      <div className="mt-10">
-        <ProductGrid products={products} />
-      </div>
+      <Suspense fallback={<ProductBrowser category="all" />}>
+        <FilteredBrowser searchParams={searchParams} />
+      </Suspense>
     </Container>
   );
 }

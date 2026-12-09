@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "./container";
 import { NavLinks } from "./nav-links";
+import { ThemeToggle } from "./theme-toggle";
 import { siteConfig } from "@/lib/site";
 import { ctaLink } from "@/lib/nav";
 
@@ -28,12 +29,15 @@ export function SiteHeader() {
           <NavLinks />
         </nav>
 
-        <Link
-          href={ctaLink.href}
-          className="hidden h-10 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90 md:inline-flex"
-        >
-          {ctaLink.label}
-        </Link>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Link
+            href={ctaLink.href}
+            className="hidden h-10 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90 md:inline-flex"
+          >
+            {ctaLink.label}
+          </Link>
+        </div>
       </Container>
     </header>
   );

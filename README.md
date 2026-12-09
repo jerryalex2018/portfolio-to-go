@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GigCodeAfrica Portfolio
+
+The official website for [GigCodeAfrica](https://github.com/jerryalex2018/portfolio-to-go), a Kenyan software startup building practical digital products for businesses, institutions and communities across Africa.
+
+The site presents the company's products and services, shares the founder's story, and provides a contact form for enquiries.
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Turbopack)
+- React and TypeScript
+- Tailwind CSS v4
+- [Zod](https://zod.dev) for shared validation schemas
+- `next-themes` for light and dark mode
+- Self-hosted fonts via `next/font/local` (Inter, Space Grotesk, JetBrains Mono)
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser. The page updates as you edit files.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build locally |
+| `npx tsc --noEmit` | Type-check the project without emitting files |
+
+## Project Structure
+
+```
+src/
+  app/          Routes, layouts, global styles
+  components/   Layout, UI, product and home components
+  content/      Product content (16 entries)
+  lib/          Utilities, site config and data access
+  providers/    Theme provider
+  schemas/      Zod schemas and inferred types
+public/
+  brand/        Logo files
+  images/       Photos and other images
+```
+
+## Editing Content
+
+- **Site details** (name, phone, email, logo, photo): `src/lib/site.ts`
+- **Products**: `src/content/products.ts`. All product data is read through `src/lib/products.ts`.
+- **Colours and fonts**: `src/app/globals.css`
+
+## Deployment
+
+The site is deployed on [Vercel](https://vercel.com). Every push to `main` triggers a production deployment, and pushes to other branches create preview deployments.
+
+Set `NEXT_PUBLIC_SITE_URL` in the Vercel project settings to the live URL once it is known. It is used for the sitemap, robots file and Open Graph tags.
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Vercel Documentation](https://vercel.com/docs)

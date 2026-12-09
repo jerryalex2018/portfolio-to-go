@@ -1,8 +1,17 @@
+
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Quote,
+  Sparkles,
+  Lightbulb,
+  Code2,
+} from "lucide-react";
+
 import { Container } from "@/components/layout/container";
 import type { Story } from "@/schemas/story";
 
@@ -16,15 +25,34 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-function StoryCard({ story }: { story: Story }) {
+function StoryCard({
+  story,
+}: {
+  story: Story;
+}) {
   return (
-    <figure className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 sm:p-7">
-      <Quote className="size-7 text-accent-text" aria-hidden />
-      <blockquote className="mt-4 flex-1 text-base leading-7 text-fg">
+    <figure className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent-text/30 hover:shadow-xl sm:p-7">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 -top-16 size-40 rounded-full bg-accent/10 blur-3xl"
+      />
+
+      <div className="relative flex items-center justify-between">
+        <div className="grid size-11 place-items-center rounded-xl bg-accent/10 text-accent-text">
+          <Quote className="size-5" aria-hidden />
+        </div>
+
+        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+          Behind the journey
+        </span>
+      </div>
+
+      <blockquote className="relative mt-7 flex-1 font-display text-base font-medium leading-8 text-fg sm:text-lg">
         <p>&ldquo;{story.quote}&rdquo;</p>
       </blockquote>
-      <figcaption className="mt-6 flex items-center gap-4 border-t border-border pt-5">
-        <div className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-accent font-mono text-sm font-bold text-accent-fg">
+
+      <figcaption className="relative mt-8 flex items-center gap-4 border-t border-border pt-5">
+        <div className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-accent font-mono text-sm font-bold text-accent-fg">
           {story.avatar ? (
             <Image
               src={story.avatar}
@@ -37,9 +65,13 @@ function StoryCard({ story }: { story: Story }) {
             <span aria-hidden>{initials(story.name)}</span>
           )}
         </div>
-        <div>
-          <p className="font-display font-semibold">{story.name}</p>
-          <p className="text-sm text-muted">
+
+        <div className="min-w-0">
+          <p className="truncate font-display font-semibold text-fg">
+            {story.name}
+          </p>
+
+          <p className="mt-1 truncate text-sm text-muted">
             {story.role}, {story.organisation}
           </p>
         </div>
@@ -50,87 +82,210 @@ function StoryCard({ story }: { story: Story }) {
 
 export function UserStories({ stories }: { stories: Story[] }) {
   const trackRef = useRef<HTMLUListElement>(null);
+
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
 
-  function updateButtons() {
-    const el = trackRef.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft < max - 4);
-  }
+  const updateButtons = useCallback(() => {
+    const element = trackRef.current;
+
+    if (!element) return;
+
+    const maxScroll = element.scrollWidth - element.clientWidth;
+
+    setCanPrev(element.scrollLeft > 4);
+    setCanNext(element.scrollLeft < maxScroll - 4);
+  }, []);
 
   useEffect(() => {
-    updateButtons();
-    window.addEventListener("resize", updateButtons);
-    return () => window.removeEventListener("resize", updateButtons);
-  }, [stories.length]);
+    const element = trackRef.current;
 
-  function scrollByCard(direction: 1 | -1) {
-    const el = trackRef.current;
-    if (!el) return;
-    const card = el.querySelector("li");
+    if (!element) return;
+
+    updateButtons();
+
+    const resizeObserver = new ResizeObserver(updateButtons);
+
+    resizeObserver.observe(element);
+
+    element.addEventListener("scroll", updateButtons, {
+      passive: true,
+    });
+
+    return () => {
+      resizeObserver.disconnect();
+      element.removeEventListener("scroll", updateButtons);
+    };
+  }, [stories.length, updateButtons]);
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const element = trackRef.current;
+
+    if (!element) return;
+
+    const card = element.querySelector("li");
+
     const step = card
-      ? card.getBoundingClientRect().width + 16
-      : el.clientWidth;
-    el.scrollBy({ left: direction * step, behavior: "smooth" });
-  }
+      ? card.getBoundingClientRect().width + 20
+      : element.clientWidth;
+
+    element.scrollBy({
+      left: direction * step,
+      behavior: "smooth",
+    });
+  };
 
   if (stories.length === 0) return null;
 
   return (
-    <section aria-labelledby="stories-heading" className="py-16 sm:py-20">
+    <section
+      aria-labelledby="stories-heading"
+      className="relative isolate overflow-hidden border-b border-border py-20 sm:py-24"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-20 -z-10 size-96 rounded-full bg-accent/10 blur-[120px]"
+      />
+
       <Container>
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
-              User stories
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <div className="relative size-11 overflow-hidden rounded-xl border border-border bg-white">
+                <Image
+                  src="/images/gigcodeafrica-logo.jpeg"
+                  alt="GigCodeAfrica logo"
+                  fill
+                  sizes="44px"
+                  className="object-contain p-1"
+                />
+              </div>
+
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
+                Beyond the code
+              </span>
+
+              <Sparkles
+                className="size-4 text-accent-text"
+                aria-hidden
+              />
+            </div>
+
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+              The untold stories
             </p>
+
             <h2
               id="stories-heading"
-              className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl"
+              className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
-              What people say about our work
+              Every great solution has a{" "}
+              <span className="text-accent-text">
+                story behind it.
+              </span>
             </h2>
+
+            <p className="mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg">
+              Behind every line of code are people, ideas, challenges and
+              moments that shape what we create. Explore the experiences
+              and voices behind the work at GigCodeAfrica.
+            </p>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex shrink-0 items-center gap-3">
+            <span className="mr-2 hidden text-xs font-medium text-muted sm:block">
+              Explore the stories
+            </span>
+
             <button
               type="button"
               onClick={() => scrollByCard(-1)}
               disabled={!canPrev}
               aria-label="Previous stories"
-              className="grid size-11 place-items-center rounded-full border border-border transition-colors hover:bg-surface disabled:opacity-40 disabled:hover:bg-transparent"
+              className="grid size-12 place-items-center rounded-full border border-border bg-surface text-fg transition-all hover:border-accent-text/40 hover:bg-accent hover:text-accent-fg disabled:cursor-not-allowed disabled:opacity-30"
             >
-              <ChevronLeft className="size-5" aria-hidden />
+              <ArrowLeft className="size-5" aria-hidden />
             </button>
+
             <button
               type="button"
               onClick={() => scrollByCard(1)}
               disabled={!canNext}
               aria-label="Next stories"
-              className="grid size-11 place-items-center rounded-full border border-border transition-colors hover:bg-surface disabled:opacity-40 disabled:hover:bg-transparent"
+              className="grid size-12 place-items-center rounded-full border border-border bg-surface text-fg transition-all hover:border-accent-text/40 hover:bg-accent hover:text-accent-fg disabled:cursor-not-allowed disabled:opacity-30"
             >
-              <ChevronRight className="size-5" aria-hidden />
+              <ArrowRight className="size-5" aria-hidden />
             </button>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface/70 p-4">
+            <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent-text">
+              <Lightbulb className="size-5" aria-hidden />
+            </div>
+            <div>
+              <p className="text-sm font-semibold">Ideas</p>
+              <p className="mt-1 text-xs text-muted">
+                Where possibilities begin.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface/70 p-4">
+            <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent-text">
+              <Code2 className="size-5" aria-hidden />
+            </div>
+            <div>
+              <p className="text-sm font-semibold">Collaboration</p>
+              <p className="mt-1 text-xs text-muted">
+                People building together.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface/70 p-4">
+            <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent-text">
+              <Sparkles className="size-5" aria-hidden />
+            </div>
+            <div>
+              <p className="text-sm font-semibold">Impact</p>
+              <p className="mt-1 text-xs text-muted">
+                Turning ideas into solutions.
+              </p>
+            </div>
           </div>
         </div>
 
         <ul
           ref={trackRef}
-          onScroll={updateButtons}
-          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2"
+          aria-label="Stories and experiences"
+          className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5"
+          style={{
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+          }}
         >
           {stories.map((story) => (
             <li
               key={`${story.name}-${story.organisation}`}
-              className="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
+              className="w-[88%] min-w-0 shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
             >
               <StoryCard story={story} />
             </li>
           ))}
         </ul>
+
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-sm leading-7 text-muted">
+            The technology is only part of the journey. The people, teamwork
+            and experiences behind it matter just as much.
+          </p>
+
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent-text">
+            {stories.length} {stories.length === 1 ? "story" : "stories"} shared
+          </p>
+        </div>
       </Container>
     </section>
   );

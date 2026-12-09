@@ -10,33 +10,29 @@ import { ctaLink } from "@/lib/nav";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
-      <Container className="flex h-16 items-center justify-between gap-4">
-
-        {/* GigCode Africa Logo */}
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-bg/95 shadow-sm shadow-black/[0.02] backdrop-blur-md">
+      <Container className="flex h-14 items-center justify-between gap-3">
         <Link
           href="/"
           aria-label="GigCode Africa Home"
-          className="flex shrink-0 items-center"
+          className="flex shrink-0 items-center transition-opacity duration-200 hover:opacity-80"
         >
           <Image
             src="/images/gigcodeafrica-logo.jpeg"
             alt="GigCode Africa"
-            width={320}
-            height={101}
+            width={220}
+            height={70}
             priority
-            sizes="(max-width: 768px) 160px, 220px"
-            className="h-10 w-auto max-w-[180px] object-contain sm:h-12 sm:max-w-[220px]"
+            sizes="(max-width: 768px) 140px, 170px"
+            className="h-8 w-auto max-w-[145px] object-contain sm:h-9 sm:max-w-[170px]"
           />
         </Link>
 
-        {/* Desktop Navigation */}
         <nav aria-label="Main" className="hidden md:block">
           <NavLinks />
         </nav>
 
-        {/* Header Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
 
           <ButtonLink
@@ -48,7 +44,6 @@ export function SiteHeader() {
 
           <MobileMenu />
         </div>
-
       </Container>
     </header>
   );

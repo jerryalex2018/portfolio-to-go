@@ -1,31 +1,38 @@
 import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { getAllProducts, getProductsByCategory } from "@/lib/products";
+import { PRODUCT_CATEGORIES, CATEGORY_LABELS } from "@/schemas/product";
 
 export default function Home() {
+  const all = getAllProducts();
+
   return (
-    <Container className="space-y-12 py-16">
-      <SectionHeading
-        as="h1"
-        index="01"
-        eyebrow="The product suite"
-        title="GigCodeAfrica"
-        highlight="Products"
-        description="16 products for everyday work, from running a store to managing a community."
-      />
+    <Container className="space-y-8 py-16">
+      <h1 className="font-display text-4xl font-bold">
+        Data preview: {all.length} products
+      </h1>
 
-      <SectionHeading
-        eyebrow="Without an index"
-        title="A plain section title"
-      />
+      <ul className="flex flex-wrap gap-2">
+        {PRODUCT_CATEGORIES.map((c) => (
+          <li key={c}>
+            <Badge tone="accent">
+              {CATEGORY_LABELS[c]}: {getProductsByCategory(c).length}
+            </Badge>
+          </li>
+        ))}
+      </ul>
 
-      <div className="flex flex-wrap gap-2">
-        <Badge>Web</Badge>
-        <Badge>Business</Badge>
-        <Badge>Operations</Badge>
-        <Badge>Community</Badge>
-        <Badge tone="accent">Live</Badge>
-      </div>
+      <ol className="space-y-2">
+        {all.map((p, i) => (
+          <li key={p.slug} className="flex items-center gap-3">
+            <span className="w-8 font-mono text-xs text-muted">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="font-medium">{p.name}</span>
+            <Badge>{CATEGORY_LABELS[p.category]}</Badge>
+          </li>
+        ))}
+      </ol>
     </Container>
   );
 }

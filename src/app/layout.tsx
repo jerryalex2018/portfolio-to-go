@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { siteConfig } from "@/lib/site";
 
 const inter = localFont({
@@ -74,7 +75,7 @@ export default function RootLayout({
           <main id="main" className="flex-1">
             {children}
           </main>
-          {/* <SiteFooter /> arrives in step 7 */}
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>

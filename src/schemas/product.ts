@@ -31,6 +31,9 @@ export const productSchema = z.object({
   category: productCategorySchema,
   summary: z.string().min(1),
   status: productStatusSchema.optional(),
+  problem: z.string().optional(),
+  audience: z.string().optional(),
+  features: z.array(z.string()).optional(),
 });
 
 export type Product = z.infer<typeof productSchema>;

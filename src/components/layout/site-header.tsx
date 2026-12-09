@@ -3,6 +3,7 @@ import { Container } from "./container";
 import { NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileMenu } from "./mobile-menu";
+import { ButtonLink } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
 import { ctaLink } from "@/lib/nav";
 
@@ -32,12 +33,9 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link
-            href={ctaLink.href}
-            className="hidden h-10 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90 md:inline-flex"
-          >
+          <ButtonLink href={ctaLink.href} className="hidden md:inline-flex">
             {ctaLink.label}
-          </Link>
+          </ButtonLink>
           <MobileMenu />
         </div>
       </Container>

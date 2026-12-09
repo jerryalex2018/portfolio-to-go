@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { NavLinks } from "./nav-links";
+import { ButtonLink } from "@/components/ui/button";
 import { ctaLink } from "@/lib/nav";
 
 export function MobileMenu() {
@@ -51,13 +51,14 @@ export function MobileMenu() {
           className="absolute inset-x-0 top-full border-b border-border bg-bg px-5 pb-6 pt-3 shadow-lg"
         >
           <NavLinks variant="mobile" onNavigate={close} />
-          <Link
+          <ButtonLink
             href={ctaLink.href}
+            size="lg"
             onClick={close}
-            className="mt-4 flex h-12 items-center justify-center rounded-lg bg-accent font-semibold text-accent-fg"
+            className="mt-4 w-full"
           >
             {ctaLink.label}
-          </Link>
+          </ButtonLink>
         </nav>
       )}
     </div>
